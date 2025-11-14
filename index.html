@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="imagem/WhatsApp Image 2025-11-09 at 14.01.20.jpeg">
+    <link rel="stylesheet" href="index.css">
+    <title>Clube do livro</title>
+</head>
+<body>
+  <header>
+  <div class="titulo">
+    <h1>Encontro clube do livro</h1>
+  </div>
+   <button class="scroll-btn" id="scrollBtn" onclick="rolarParaPrimeiroCard()">⬇ Descer</button>
+  <div class="descriçao">
+    <p>O conhecimento abre portas para quem<br>
+    <p>tem coragem, a tecnologia é uma ferramenta<br>
+    <p>fundamental para aprendizagem<br>
+  </div>
+  <div class="container">
+
+    <div class="card">
+      <div class="face face1">
+        <div class="content">
+          <p>Momento de descontração e muita aprendizagem.</p>
+        </div>
+      </div>
+      <div class="face face2"></div>
+    </div>
+
+    <div class="card">
+      <div class="face face1">
+        <div class="content">
+          <p>Equipe de professores.</p>
+        </div>
+      </div>
+      <div class="face face2"></div>
+    </div>
+
+    <div class="card">
+      <div class="face face1">
+        <div class="content">
+          <p>Em busca do conhecimento.</p>
+        </div>
+      </div>
+      <div class="face face2"></div>
+    </div>
+
+    <div class="card">
+  <div class="face face1">
+    <div class="content">
+      <p>Foco, determinação e um sonho a ser alcançado</p>
+    </div>
+  </div>
+  <div class="face face2"></div>
+</div>
+
+
+    <div class="card">
+  <div class="face face1">
+    <div class="content">
+      <p>Cada página lida é um passo a mais rumo ao seu melhor futuro.</p>
+    </div>
+  </div>
+  <div class="face face2"></div>
+</div>
+
+
+  </div>
+  <script>
+  const scrollBtn = document.getElementById("scrollBtn");
+
+  // Função que rola até o início do primeiro card
+  function rolarParaPrimeiroCard() {
+    const primeiroCard = document.querySelector(".card");
+    if (primeiroCard) {
+    primeiroCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  // Oculta o botão quando descer a página
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 100) {
+      scrollBtn.classList.add("hidden");
+    } else {
+      scrollBtn.classList.remove("hidden");
+    }
+  });
+</script>
+    </header>
+</body>
+</html>

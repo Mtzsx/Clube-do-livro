@@ -1,0 +1,300 @@
+header{
+  width: 100%;
+  height: 250px;
+  display: flex;
+  justify-content: center;
+  align-self: center;
+  background-image: linear-gradient(to right, rgb(71, 71, 71), rgb(0, 0, 0));
+  scroll-behavior: smooth;
+}
+html {
+  scroll-behavior: smooth; /* faz a rolagem ser suave */
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #ffffff;
+}
+.scroll-btn { position: absolute; 
+  bottom: 20px; 
+  padding: 10px 20px; 
+  background-color: #ffffff; 
+  color: #000; border: none; 
+  border-radius: 30px; 
+  cursor: pointer; font-weight: 
+  bold; transition: all 0.3s ease; 
+  opacity: 1; 
+  pointer-events: auto; }
+
+  .scroll-btn:hover {
+    background-color: #000000;
+    color: #fff;
+    transform: scale(1.05);
+  }
+
+  /* Quando o botão estiver oculto */
+  .scroll-btn.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+.titulo {
+  position: absolute;
+  top: 70px;
+  width: 100%;
+  text-align: center;
+  color: white;
+  opacity: 0;
+  animation: aparecer 2s ease forwards;
+}
+
+
+.titulo h1 {
+  font-size: 2.8em;
+  font-weight: 700;
+  color: white;
+  position: relative;
+  display: inline-block;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding-bottom: 8px;
+}
+
+.titulo h1::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 70%;
+  height: 3px;
+  background: linear-gradient(to right, #999, #fff, #999);
+  border-radius: 2px;
+}
+
+
+
+/* Animação suave para o texto da descrição */
+.descriçao {
+  position: absolute;
+  top: 300px; /* distância do topo da tela */
+  width: 100%;
+  text-align: center;
+  color: rgb(3, 3, 3);
+  opacity: 0; /* começa invisível */
+  animation: aparecer 2s ease forwards; /* ativa animação */
+  animation-delay: 0.5s; /* meio segundo de atraso para suavizar */
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(20px); /* sobe levemente */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.descriçao h1 {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.container {
+  width: 1200px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+}
+
+.card:nth-child(4),
+.card:nth-child(5) {
+  grid-column: span 1;
+}
+
+
+/* 4º card – um pouco mais centralizado (entre o 1º e o do meio) */
+.container .card:nth-child(4) {
+  grid-column: 1 / 2; /* ainda abaixo da primeira coluna */
+  transform: translateX(200px); /* puxa levemente para o centro */
+}
+
+/* 5º card – também mais centralizado (entre o do meio e o 3º) */
+.container .card:nth-child(5) {
+  grid-column: 3 / 4; /* ainda abaixo da terceira coluna */
+  transform: translateX(-200px); /* puxa levemente para o centro */
+}
+
+
+
+.card 
+{ position: relative; 
+  width: 250px; 
+  height: 400px; 
+  margin: 0 auto;
+  background: #fff; 
+  box-shadow: 0 15px 60px rgba(0, 0, 0, 0.5); 
+  border-radius: 15px; 
+  top: 800px; 
+  margin: 40px auto; /* aumenta o espaçamento vertical */ 
+}
+
+.card .face {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card .face.face2 {
+  background: #111;
+  transition: 0.5s;
+}
+
+.card:nth-child(1) .face.face2 {
+  background: url('imagem/WhatsApp Image 2025-11-09 at 14.00.30.jpeg') no-repeat center top / cover;
+  border-radius: 15px;
+}
+@keyframes descerImagem {
+  0% {
+    background-position: center top;
+  }
+  100% {
+    background-position: center bottom;
+  }
+}
+
+.card:nth-child(2) .face.face2 {
+  background: url('imagem/WhatsApp Image 2025-11-09 at 14.01.40.jpeg') no-repeat center top / cover;
+  border-radius: 15px;
+  width: 250px;
+}
+@keyframes descerImagem {
+  0% {
+    background-position: center top;
+  }
+  100% {
+    background-position: center bottom;
+  }
+}
+.card:nth-child(3) .face.face2 {
+  background: url('imagem/WhatsApp Image 2025-11-09 at 14.02.55 (1).jpeg') no-repeat center top / cover;
+  border-radius: 15px;
+  width: 250px;
+}
+@keyframes descerImagem {
+  0% {
+    background-position: center top;
+  }
+  100% {
+    background-position: center bottom;
+  }
+}
+.card:nth-child(4) .face.face2 {
+  background: url('imagem/WhatsApp Image 2025-11-09 at 14.02.55.jpeg') no-repeat center top / cover;
+  border-radius: 15px;
+  width: 250px;
+}
+@keyframes descerImagem {
+  0% {
+    background-position: center top;
+  }
+  100% {
+    background-position: center bottom;
+  }
+}
+.card:nth-child(5) .face.face2 {
+  background: url('imagem/WhatsApp Image 2025-11-09 at 14.02.56.jpeg') no-repeat center top / cover;
+  border-radius: 15px;
+  width: 250px;
+}
+
+@keyframes descerImagem {
+  0% {
+    background-position: center top;
+  }
+  100% {
+    background-position: center bottom;
+  }
+}
+.card:hover .face.face2 {
+  height: 60px;
+  border-radius: 0 0 15px 15px;
+}
+/* ========================= */
+/*  AJUSTES PARA CELULAR 📱  */
+/* ========================= */
+@media (max-width: 768px) {
+
+  header {
+    height: 180px;
+  }
+
+  .titulo {
+    top: 40px;
+  }
+
+  .titulo h1 {
+    font-size: 1.8em;
+  }
+
+  .descriçao {
+    top: 220px;
+    padding: 0 10px;
+  }
+
+  .descriçao h1 {
+    font-size: 1.4em;
+  }
+
+  /* Ajusta o container para ficar com 1 card por linha */
+  .container {
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    justify-items: center;
+  }
+
+  .card {
+    width: 85%;
+    height: 380px;
+  }
+
+  /* Remove os deslocamentos manuais no celular */
+  .container .card:nth-child(4),
+  .container .card:nth-child(5) {
+    transform: none;
+  }
+
+  /* Melhora o botão no celular */
+  .scroll-btn {
+    bottom: 15px;
+    padding: 8px 16px;
+    font-size: 0.9em;
+  }
+}
+
+/* Para telas muito pequenas (celulares menores) */
+@media (max-width: 480px) {
+  .titulo h1 {
+    font-size: 1.5em;
+  }
+
+  .descriçao h1 {
+    font-size: 1.2em;
+  }
+
+  .card {
+    width: 90%;
+    height: 350px;
+  }
+}
